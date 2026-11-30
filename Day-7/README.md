@@ -31,13 +31,14 @@ flowchart TD
 ## Project structure
 
 ```
-Agentic-AI/
+my-ai-workforce/
 ├── app.py              # run this: python app.py
 ├── graph.py            # state, nodes, edges (LangGraph)
 ├── tools.py            # llm, MENU, saving orders
 ├── requirements.txt    # the libraries this project needs
 ├── .env                # GROQ_API_KEY=...   (secret, never uploaded)
 ├── .gitignore          # tells Git what NOT to upload
+└── data/               # orders.csv is created here
 ```
 
 ---
@@ -66,6 +67,7 @@ credentials.json
 langchain
 langchain-groq
 langgraph
+chromadb
 python-dotenv
 pydantic
 ```
@@ -315,7 +317,6 @@ Rule to keep from today: the only path to anything that saves, sends or posts go
 
 | Problem | Fix |
 |---|---|
-| `Failed to build 'zstandard'` | Python is too new (3.14). Create the `.venv` with Python 3.12 or 3.13 (`py -3.12 -m venv .venv`), upgrade pip, and reinstall |
 | `ModuleNotFoundError` | Switch on `.venv` and run `pip install -r requirements.txt` |
 | API key error | `.env` is missing, misnamed (not `.env.txt`), or not in the project folder |
 | `.env` shows in `git status` | Run `git rm --cached .env`, then commit again |
