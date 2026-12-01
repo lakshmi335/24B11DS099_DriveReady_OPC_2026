@@ -580,7 +580,7 @@ On GitHub, check that `.env` is **not** in the file list.
 
 ---
 
-## Your 50% (fill in for your own business)
+## (fill in for your own business)
 
 | Task | My answer |
 |---|---|
@@ -600,7 +600,7 @@ On GitHub, check that `.env` is **not** in the file list.
 **What to expect:** the node runs again from its first line when the graph resumes, so the order is saved twice
 (and it is saved before the owner has decided, so even a "no" leaves a record).
 
-## Before Day 8: three roles
+## three roles
 
 Task: write a one-line job for three roles: one that brings customers in (marketing), one that talks to them
 (sales and support) and one that records and delivers (operations). Tomorrow they become three agents under one supervisor.
