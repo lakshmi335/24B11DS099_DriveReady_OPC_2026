@@ -1,4 +1,4 @@
-# my-ai-workforce: Day 7 (VS Code, hand-offs and owner approval)
+# Agentic-AI: Day 7 (VS Code, hand-offs and owner approval)
 
 **AI Agents Workshop · Level 3 · Day 7 · Case study: Sweet Crumbs Home Bakery**
 
