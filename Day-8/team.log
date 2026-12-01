@@ -1,0 +1,98 @@
+2026-12-01 16:06:20,695 HTTP Request: GET https://chroma-onnx-models.s3.amazonaws.com/all-MiniLM-L6-v2/onnx.tar.gz "HTTP/1.1 200 OK"
+2026-12-01 16:10:14,179 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 16:10:14,199 supervisor -> sales (Customer asking about delivery)
+2026-12-01 16:10:14,699 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 16:10:15,713 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 16:10:16,422 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-12-01 16:10:16,426 error
+Traceback (most recent call last):
+  File "C:\Users\dhana\OneDrive\Desktop\Agentic-AI\app.py", line 16, in <module>
+    result = graph.invoke({"message": msg, "done": []}, config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dhana\OneDrive\Desktop\Agentic-AI\.venv\Lib\site-packages\langgraph\pregel\main.py", line 4025, in invoke
+    for chunk in self.stream(
+                 ^^^^^^^^^^^^
+  File "C:\Users\dhana\OneDrive\Desktop\Agentic-AI\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3084, in stream
+    for _ in runner.tick(
+             ^^^^^^^^^^^^
+  File "C:\Users\dhana\OneDrive\Desktop\Agentic-AI\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 210, in tick
+    run_with_retry(
+  File "C:\Users\dhana\OneDrive\Desktop\Agentic-AI\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 637, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dhana\OneDrive\Desktop\Agentic-AI\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 794, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dhana\OneDrive\Desktop\Agentic-AI\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 479, in invoke
+    ret = self.func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dhana\OneDrive\Desktop\Agentic-AI\agents.py", line 32, in sales
+    check = checker.invoke(state["message"])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dhana\OneDrive\Desktop\Agentic-AI\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 3479, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dhana\OneDrive\Desktop\Agentic-AI\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 6007, in invoke
+    return self.bound.invoke(
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dhana\OneDrive\Desktop\Agentic-AI\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 540, in invoke
+    self.generate_prompt(
+  File "C:\Users\dhana\OneDrive\Desktop\Agentic-AI\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1941, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dhana\OneDrive\Desktop\Agentic-AI\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1748, in generate
+    self._generate_with_cache(
+  File "C:\Users\dhana\OneDrive\Desktop\Agentic-AI\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2090, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\dhana\OneDrive\Desktop\Agentic-AI\.venv\Lib\site-packages\langchain_groq\chat_models.py", line 699, in _generate
+    _handle_groq_invalid_request(e)
+  File "C:\Users\dhana\OneDrive\Desktop\Agentic-AI\.venv\Lib\site-packages\langchain_groq\chat_models.py", line 134, in _handle_groq_invalid_request
+    raise e
+  File "C:\Users\dhana\OneDrive\Desktop\Agentic-AI\.venv\Lib\site-packages\langchain_groq\chat_models.py", line 697, in _generate
+    response = self.client.create(messages=message_dicts, **params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dhana\OneDrive\Desktop\Agentic-AI\.venv\Lib\site-packages\groq\resources\chat\completions.py", line 466, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\dhana\OneDrive\Desktop\Agentic-AI\.venv\Lib\site-packages\groq\_base_client.py", line 1284, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dhana\OneDrive\Desktop\Agentic-AI\.venv\Lib\site-packages\groq\_base_client.py", line 1071, in request
+    raise self._make_status_error_from_response(err.response) from None
+groq.BadRequestError: Error code: 400 - {'error': {'message': 'Tool choice is required, but model did not call a tool', 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': 'Absolutely! We offer delivery for all our cakes and cupcakes. Just let us know the item(s) you’d like, the quantity, and your pickup or delivery address, and we’ll take care of the rest. If you’d like to place an order right now, feel free to share the details and we’ll get it sorted for you.'}}
+During task with name 'sales' and id '4dd9f3f1-208c-81f5-7d38-012cbcfcad79'
+2026-12-01 21:40:36,737 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 21:40:36,749 supervisor -> sales (Customer wants to place an order)
+2026-12-01 21:40:37,272 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 21:40:38,294 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 21:40:38,806 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 21:40:38,809 sales: order={'name': 'Ravi', 'item': 'plum cake', 'qty': 2, 'date': '24 Dec', 'eggless': True, 'total': 1000}
+2026-12-01 21:40:39,526 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 21:40:39,529 supervisor -> operations (Order exists and hasn't been processed)
+2026-12-01 21:40:43,782 owner_approval: approved=True
+2026-12-01 21:40:43,786 operations: saved and invoiced Rs 1000
+2026-12-01 21:40:43,788 supervisor -> FINISH (order handled)
+2026-12-01 21:41:27,106 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 21:41:27,109 supervisor -> sales (Customer asking about payment options)
+2026-12-01 21:41:27,725 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 21:41:28,537 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 21:41:29,256 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 21:41:29,259 sales: order=None
+2026-12-01 21:41:29,261 supervisor -> FINISH (customer answered)
+2026-12-01 21:41:48,034 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 21:41:48,037 supervisor -> FINISH (No pending tasks)
+2026-12-01 21:41:48,040 error
+Traceback (most recent call last):
+  File "C:\Users\dhana\OneDrive\Desktop\Agentic-AI\app.py", line 21, in <module>
+    print("Bot:", result["reply"])
+                  ~~~~~~^^^^^^^^^
+KeyError: 'reply'
+2026-12-01 21:41:57,767 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 21:41:57,769 supervisor -> FINISH (No action required)
+2026-12-01 21:41:57,771 error
+Traceback (most recent call last):
+  File "C:\Users\dhana\OneDrive\Desktop\Agentic-AI\app.py", line 21, in <module>
+    print("Bot:", result["reply"])
+                  ~~~~~~^^^^^^^^^
+KeyError: 'reply'
